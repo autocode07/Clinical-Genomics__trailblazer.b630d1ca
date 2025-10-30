@@ -58,10 +58,7 @@ class UpdateHandler(BaseHandler):
         """Iterate over all analysis with ongoing status and query SLURM for current progress."""
         ongoing_analyses: list[Analysis] = self.get_ongoing_analyses()
         for analysis in ongoing_analyses:
-            try:
-                self.update_run_status(analysis_id=analysis.id, analysis_host=analysis_host)
-            except Exception as error:
-                LOG.error(f"Failed to update {analysis.case_id} - {analysis.id}: {error}")
+            pass
 
     def get_ongoing_analyses(self) -> list[Analysis]:
         """Return all analyses with ongoing status."""
