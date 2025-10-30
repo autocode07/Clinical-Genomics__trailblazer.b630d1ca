@@ -213,12 +213,6 @@ class TowerAPI:
         """Returns the progress fraction of a workflow.
         Note this number is not accurate since that exact number of
         processes to be run is unknown."""
-        if self.is_complete:
-            return 1
-        elif self.is_pending or self.total_jobs == 0:
-            return 0
-        else:
-            return round(float(self.succeeded_jobs) / self.total_jobs, 2)
 
     def get_jobs(self, analysis_id: int) -> list[dict]:
         """Returns a list of jobs associated to a workflow."""
