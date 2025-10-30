@@ -199,16 +199,6 @@ class TowerAPI:
         return [task["task"] for task in self.tasks_response.tasks]
 
     @property
-    def total_jobs(self) -> int:
-        """Returns the total number of jobs for a workflow."""
-        return len(self.processes)
-
-    @property
-    def succeeded_jobs(self) -> int:
-        """Returns the number of succeeded jobs for a workflow."""
-        return sum(process.is_complete for process in self.processes)
-
-    @property
     def progress(self) -> float:
         """Returns the progress fraction of a workflow.
         Note this number is not accurate since that exact number of
