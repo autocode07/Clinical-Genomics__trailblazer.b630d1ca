@@ -24,7 +24,7 @@ from trailblazer.store.models import Analysis, Delivery, Job, User
 LOG = logging.getLogger(__name__)
 
 
-class UpdateHandler(BaseHandler):
+class UpdateHandler():
     """Class for updating items in the database."""
 
     def update_jobs(self, jobs: list[dict]) -> None:
